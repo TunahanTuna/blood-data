@@ -1,0 +1,24 @@
+# Use a Node.js base image
+FROM node:20-alpine
+
+# Set the working directory
+WORKDIR /app
+
+# Copy package.json and package-lock.json from the frontend directory
+# This assumes the backend uses the same package.json for dependencies
+COPY blood-data-ui/package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy the backend server file
+COPY blood-data-ui/server.cjs ./
+
+# Copy the db_structure file
+COPY db_structure ./
+
+# Expose the port the backend runs on
+EXPOSE 3001
+
+# Command to run the backend server
+CMD ["node", "server.cjs"]

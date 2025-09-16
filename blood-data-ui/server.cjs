@@ -29,11 +29,11 @@ const upload = multer({ storage: storage });
 
 // --- PostgreSQL Connection ---
 const pool = new Pool({
-  user: 'user',
-  host: 'localhost',
-  database: 'blood_data_db',
-  password: 'password',
-  port: 5432,
+  user: process.env.DB_USER || 'user',
+  host: process.env.DB_HOST || 'localhost',
+  database: process.env.DB_NAME || 'blood_data_db',
+  password: process.env.DB_PASSWORD || 'password',
+  port: process.env.DB_PORT || 5432,
 });
 
 // --- Database Table Creation ---

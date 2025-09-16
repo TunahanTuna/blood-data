@@ -169,7 +169,7 @@ export const BloodDataForm: React.FC<BloodDataFormProps> = ({ isOpen, onClose, o
             <div className="md:col-span-3">{renderInput('date', 'Tarih *', 'date')}</div>
             
             <div className="md:col-span-3">
-              <h3 class="text-lg font-medium text-gray-800 mb-2 border-b pb-2">Tam Kan Sayımı</h3>
+              <h3 className="text-lg font-medium text-gray-800 mb-2 border-b pb-2">Tam Kan Sayımı</h3>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 {renderInput('tam_kan_sayimi', 'Tam Kan Sayımı')}
                 {renderInput('rbc', 'RBC', 'number')}

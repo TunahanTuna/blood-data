@@ -1,16 +1,42 @@
 version: '3.8'
+
 services:
-  postgres:
-    image: postgres:13
-    container_name: omer-takim-postgres
+  frontend:
+    build:
+      context: ./blood-data-ui
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "3001:3001"
     environment:
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
+      DB_USER: postgres
+      DB_HOST: db
+      DB_NAME: blood_data_db
+      DB_PASSWORD: postgres_password
+      DB_PORT: 5432
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      - db
+
+  db:
+    image: postgres:13
+    environment:
       POSTGRES_DB: blood_data_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+    volumes:
+      - db_data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
 
 volumes:
-  postgres_data:
+  db_data:
