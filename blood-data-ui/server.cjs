@@ -40,9 +40,8 @@ const pool = new Pool({
 const createTable = async () => {
   const client = await pool.connect();
   try {
-    await client.query('DROP TABLE IF EXISTS blood_data'); 
     const createQuery = `
-      CREATE TABLE blood_data (
+      CREATE TABLE IF NOT EXISTS blood_data (
         id SERIAL PRIMARY KEY,
         date TEXT,
         tam_kan_sayimi TEXT,
@@ -82,7 +81,7 @@ const createTable = async () => {
       );
     `;
     await client.query(createQuery);
-    console.log('Table is successfully dropped and recreated.');
+    console.log('Table checked/created successfully.');
   } catch (err) {
     console.error('Error creating table', err.stack);
   } finally {
