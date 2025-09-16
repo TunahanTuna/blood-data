@@ -1,0 +1,42 @@
+import type { BloodData } from '../types/bloodData';
+
+export const dummyBloodData: BloodData[] = [
+  {
+    id: '1',
+    date: '2024-01-15',
+    'Tam Kan Sayımı': 'Value 1',
+    RBC: 4.8,
+    HGB: 14.2,
+    HCT: 42.5,
+    MCV: 88.5,
+    MCH: 29.6,
+    MCHC: 33.4,
+    'RDW-CV': 12.8,
+    'RDW-SD': 42.1,
+    PLT: 285,
+    MPV: 8.5,
+    PCT: 0.24,
+    PDW: 12.5,
+    'NEUT%': 62.5,
+    'LYMPH%': 28.2,
+    'MONO%': 6.8,
+    'EO%': 2.1,
+    'BASO%': 0.4,
+    'NEUT#': 4.5,
+    'LYMPH#': 2.03,
+    'MONO#': 0.49,
+    'EO#': 0.15,
+    'BASO#': 0.03,
+    'IG#': 0.02,
+    'IG%': 0.3,
+    'NRBC%': 0.0,
+    'NRBC#': 0.0,
+    'P-LCR': 18.5,
+    PLCC: 52.7,
+    Sedimentasyon: 12,
+    'Tam Kan Yayma': 'Normal morfoloji',
+    problem: 'Herhangi bir problem tespit edilmedi',
+    solution: 'Normal takip önerilir',
+    İmage_path: []
+  }
+];
